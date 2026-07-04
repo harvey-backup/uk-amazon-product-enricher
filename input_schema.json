@@ -1,0 +1,44 @@
+{
+  "title": "Amazon UK Product Enricher",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "asins": {
+      "title": "ASINs",
+      "type": "array",
+      "description": "List of Amazon Standard Identification Numbers (e.g. B07VVDS67L)",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "prefill": ["B07VVDS67L"]
+    },
+    "urls": {
+      "title": "Amazon URLs",
+      "type": "array",
+      "description": "List of Amazon UK product URLs (alternative to ASINs)",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "affiliate_tag": {
+      "title": "Affiliate Tag",
+      "type": "string",
+      "description": "Optional Amazon affiliate tag to append to links (e.g. sleeprev-21)",
+      "editor": "textfield",
+      "maxLength": 50
+    },
+    "delay_seconds": {
+      "title": "Delay Between Requests (seconds)",
+      "type": "number",
+      "description": "Politeness delay between ASIN lookups. Increase to avoid rate limiting.",
+      "default": 0.5,
+      "minimum": 0.1,
+      "maximum": 10
+    }
+  },
+  "required": []
+}

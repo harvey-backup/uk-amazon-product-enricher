@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "uk-amazon-product-enricher",
+  "title": "Amazon UK Product Enricher",
+  "description": "Given ASINs or Amazon UK product URLs, returns enriched product data: price, rating, review count, stock status, images, and availability. Designed for UK affiliate marketers.",
+  "version": "0.1",
+  "dockerfile": "../Dockerfile",
+  "input": "../input_schema.json",
+  "readme": "# Amazon UK Product Enricher\n\nEnrich ASINs with live product data from Amazon UK.\n\n## Input\n\n```json\n{\n  \"asins\": [\"B07VVDS67L\", \"B08YZF8LJS\"],\n  \"affiliate_tag\": \"yourtag-21\",\n  \"delay_seconds\": 0.5\n}\n```\n\n## Output\n\nFor each ASIN:\n- `asin` — The product ASIN\n- `url` — Amazon UK product URL\n- `valid` — Whether the product exists (200 status)\n- `title` — Product title\n- `price` — Current price (in £)\n- `rating` — Star rating (out of 5)\n- `review_count` — Number of reviews\n- `in_stock` — Stock availability boolean\n- `availability` — Availability text\n- `images` — Product image URLs\n- `error` — Error message if any\n\n## Rate Limiting\n\nAmazon blocks aggressive scraping. Keep `delay_seconds` at 0.5 or higher.\nApify proxy (residential) recommended for bulk runs.\n"
+}
